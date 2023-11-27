@@ -1,107 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:piece_pursuit/screens/constance.dart';
+import 'package:piece_pursuit/screens/widgets/appbar.dart';
+import 'package:piece_pursuit/screens/widgets/customalertdialog.dart';
+import 'package:piece_pursuit/screenss/constance.dart';
 
-class StartGameScreen extends StatelessWidget {
-  const StartGameScreen({Key? key});
+class GamePlayScreen extends StatelessWidget {
+  const GamePlayScreen({Key? key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: lightbrown,
-      appBar: AppBar(
-        automaticallyImplyLeading: true, // This will show the back arrow
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Colors.white, // Change the arrow color to white
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        flexibleSpace: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                darkbrown.withOpacity(0.9),
-                lightbrown,
-                darkbrown.withOpacity(0.9)
-              ],
-            ),
-            // borderRadius: BorderRadius.vertical(
-            //               bottom: Radius.circular(10), // Set your desired shape
-            //             ),
-          ),
-        ),
-        actions: [
-          Container(
-            margin: EdgeInsets.symmetric(horizontal: 8),
-            width: 120,
-            height: 30,
-            decoration: BoxDecoration(
-              color: darkbrown,
-              borderRadius: BorderRadius.circular(8.0),
-              boxShadow: [
-                BoxShadow(
-                  color: lightbrown,
-                ),
-                BoxShadow(
-                  color: Colors.black,
-                  spreadRadius: -12,
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                SizedBox(width: 8),
-                Icon(Icons.diamond_sharp,
-                    color: Color.fromRGBO(98, 59, 255, 1)),
-                SizedBox(width: 8),
-                Text(
-                  ' 44',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.symmetric(horizontal: 8),
-            width: 120,
-            height: 30,
-            decoration: BoxDecoration(
-              color: darkbrown,
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            child: Row(
-              children: [
-                SizedBox(width: 8),
-                Icon(Icons.star, color: Colors.orange),
-                SizedBox(width: 8),
-                Text(
-                  ' 2000',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            icon: Icon(
-              Icons.settings,
-              color: Colors.white,
-            ),
-            onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                builder: (context) => SettingsPopup(),
-              );
-            },
-          ),
-        ],
-        elevation: 30,
-      ),
+      appBar: CustomAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
@@ -138,14 +47,17 @@ class StartGameScreen extends StatelessWidget {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                             color: gold,
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
+                                color: gold,
+                                borderRadius: BorderRadius.circular(8.0),
+                                border: Border.all(width: 1, color: darkbrown)),
                             child: Icon(Icons.image,
                                 color:
                                     const Color.fromARGB(255, 255, 255, 255)),
                           ),
-                          Text('Preview'),
+                          Text(
+                            'Preview',
+                            style: TextStyle(fontSize: 10),
+                          ),
                         ],
                       ),
                     ],
@@ -163,39 +75,15 @@ class StartGameScreen extends StatelessWidget {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                             color: gold,
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
+                                color: gold,
+                                borderRadius: BorderRadius.circular(8.0),
+                                border: Border.all(width: 1, color: darkbrown)),
                             child: Icon(Icons.shuffle,
                                 color:
                                     const Color.fromARGB(255, 255, 255, 255)),
                           ),
-                          Text('Shuffle'),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 8),
-                  width: 60,
-                  height: 60,
-                  child: Row(
-                    children: [
-                      Column(
-                        children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                               color: gold,
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            child: Icon(Icons.lightbulb,
-                                color:
-                                    const Color.fromARGB(255, 255, 255, 255)),
-                          ),
-                          Text('Hint'),
+                          Text('Shuffle',
+                          style: TextStyle(fontSize: 10),),
                         ],
                       ),
                     ],
@@ -214,16 +102,52 @@ class StartGameScreen extends StatelessWidget {
                             height: 38,
                             decoration: BoxDecoration(
                               color: gold,
+                              border: Border.all(width: 1, color: darkbrown),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
-                            child: Icon(Icons.restart_alt,
+                            child: Icon(Icons.lightbulb,
                                 color:
                                     const Color.fromARGB(255, 255, 255, 255)),
                           ),
-                          Text('Restart'),
+                          Text('Hint',
+                          style: TextStyle(fontSize: 10),),
                         ],
                       ),
                     ],
+                  ),
+                ),
+                InkWell(
+                  onTap: (){
+                    CustomAlertDialog.show(
+              context,
+              content: Text('This is a dynamically added text.'),
+            );
+                  },
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 8),
+                    width: 60,
+                    height: 60,
+                    child: Row(
+                      children: [
+                        Column(
+                          children: [
+                            Container(
+                              width: 38,
+                              height: 38,
+                              decoration: BoxDecoration(
+                                  color: gold,
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  border: Border.all(width: 1, color: darkbrown)),
+                              child: Icon(Icons.restart_alt,
+                                  color:
+                                      const Color.fromARGB(255, 255, 255, 255)),
+                            ),
+                            Text('Restart',
+                            style: TextStyle(fontSize: 10),),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -246,9 +170,10 @@ class _SettingsPopupState extends State<SettingsPopup> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration:BoxDecoration(color: lightbrown,
-      borderRadius:BorderRadius.only(topLeft: Radius.circular(8),topRight: Radius.circular(8))
-      ),
+      decoration: BoxDecoration(
+          color: lightbrown,
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(8), topRight: Radius.circular(8))),
       child: Wrap(
         children: [
           ListTile(
